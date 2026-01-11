@@ -1,0 +1,45 @@
+# Local Learning Model Configuration
+
+model:
+  name: "LocalLearningLM"
+  vocab_size: 33278  # WikiText-2 vocab size
+  d_model: 384
+  n_encoder_layers: 4
+  n_decoder_layers: 4
+  sparsity: 0.05  # 5% active neurons
+  binding_dim: 384
+  dropout: 0.1
+  max_seq_length: 512
+
+training:
+  batch_size: 16
+  learning_rate: 0.0003
+  warmup_steps: 1000
+  max_steps: 10000
+  gradient_clip: 1.0
+  eval_interval: 500
+  save_interval: 1000
+  
+  # Local learning specific
+  prediction_weight: 1.0      # Bottom-up prediction loss weight
+  reconstruction_weight: 1.0  # Top-down reconstruction loss weight
+  binding_weight: 0.5         # Sparse binding loss weight
+
+optimizer:
+  type: "AdamW"
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+data:
+  dataset: "wikitext"
+  dataset_config: "wikitext-2-raw-v1"
+  context_length: 512
+  
+logging:
+  log_dir: "experiments/results"
+  use_tensorboard: true
+  print_interval: 100
+
+device: "cuda"  # or "cpu"
+seed: 42
